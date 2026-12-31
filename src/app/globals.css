@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --vauro-bg: #15120F;
+  --vauro-surface: #201B16;
+  --vauro-surface-raised: #2B241D;
+  --vauro-text-primary: #F7F1E8;
+  --vauro-text-secondary: #C7BDAF;
+  --vauro-text-muted: #968A7A;
+  --vauro-accent: #B99A68;
+  --vauro-accent-soft: #D7C29B;
+  --vauro-border: rgba(215, 194, 155, 0.18);
+  --vauro-border-strong: rgba(215, 194, 155, 0.34);
+  --vauro-overlay: rgba(12, 10, 8, 0.48);
+  --vauro-radius-image: 2px;
+  --vauro-radius-control: 2px;
+  --vauro-radius-pill: 9999px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  background-color: var(--vauro-bg);
+  color: var(--vauro-text-primary);
+}
+
+body {
+  background-color: var(--vauro-bg);
+  color: var(--vauro-text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(185, 154, 104, 0.32);
+  color: #F7F1E8;
+}
+
+.vauro-focal-img {
+  object-position: var(--focal-mobile, var(--focal-desktop, 50% 50%));
+}
+
+@media (min-width: 768px) {
+  .vauro-focal-img {
+    object-position: var(--focal-desktop, 50% 50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
